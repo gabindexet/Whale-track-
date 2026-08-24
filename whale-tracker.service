@@ -1,0 +1,18 @@
+[Unit]
+Description=Ultimate Whale Tracker Bot v3
+After=network.target
+
+[Service]
+Type=simple
+User=whalebot
+WorkingDirectory=/home/whalebot/whale-tracker
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/whalebot/whale-tracker/.env
+ExecStart=/home/whalebot/whale-tracker/venv/bin/python /home/whalebot/whale-tracker/ultimate_whale_tracker_v3.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
